@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mapa Interactivo del Exilio - Claudia Torres</title>
+    
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <style>
+        body { margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #1a1a1a; color: white; }
+        #header { padding: 20px; text-align: center; background: #2c3e50; border-bottom: 3px solid #e74c3c; }
+        #map { height: 70vh; width: 100%; }
+        .info-box { padding: 15px; background: #333; color: #fff; border-radius: 8px; max-width: 300px; }
+        .info-box h3 { color: #e74c3c; margin-top: 0; }
+        .footer { padding: 15px; text-align: center; font-style: italic; color: #aaa; }
+    </style>
+</head>
+<body>
+
+<div id="header">
+    <h1>Cartografía del Exilio: Arte y Persuasión</h1>
+    <p>"De la pintura en el aire al gran silencio solar" - Trayectorias de Mallo y Renau</p>
+</div>
+
+<div id="map"></div>
+
+<div class="footer">
+    Ponencia de Claudia Torres Hernández - Herramienta Digital de Visualización Histórica
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+    // Inicializar el mapa centrado en el Atlántico para ver Europa y América
+    var map = L.map('map').setView([20, -40], 3);
+
+    // Capa de mapa estilo antiguo/oscuro
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+        attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(map);
+
+    // Estilo para las líneas de viaje
+    var lineStyle = { color: '#e74c3c', weight: 2, opacity: 0.6, dashArray: '10, 10' };
+
+    // --- DATOS DE MARUJA MALLO ---
+    var malloIcon = L.divIcon({className: 'mallo-marker', html: '🎨', iconSize: [20, 20]});
+    
+    var madridMallo = [40.4167, -3.7037];
+    var buenosAiresMallo = [-34.6037, -58.3816];
+    
+    L.marker(madridMallo).addTo(map)
+        .bindPopup("<div class='info-box'><h3>Maruja Mallo: Madrid</h3><p>Vanguardia y libertad. Inicio de la ruptura estética antes del conflicto.</p></div>");
+    
+    L.marker(buenosAiresMallo).addTo(map)
+        .bindPopup("<div class='info-box'><h3>Exilio en Buenos Aires</h3><p>Aquí crea su serie 'Naturalezas Vivas'. El impacto del océano y la nueva luz americana transforma su paleta.</p></div>");
+    
+    L.polyline([madridMallo, buenosAiresMallo], lineStyle).addTo(map);
+
+    // --- DATOS DE JOSEP RENAU ---
+    var renauIcon = L.divIcon({className: 'renau-marker', html: '🚩', iconSize: [20, 20]});
+    
+    var valenciaRenau = [39.4699, -0.3763];
+    var mexicoRenau = [19.4326, -99.1332];
+    var berlinRenau = [52.5200, 13.4050];
+    
+    L.marker(valenciaRenau).addTo(map)
+        .bindPopup("<div class='info-box'><h3>Josep Renau: Valencia</h3><p>Director General de Bellas Artes. El cartel como arma de guerra y el salvamento del tesoro artístico.</p></div>");
+    
+    L.marker(mexicoRenau).addTo(map)
+        .bindPopup("<div class='info-box'><h3>Exilio en México</h3><p>Colaboración con Siqueiros. Creación de 'The American Way of Life', decodificando el imperialismo visual.</p></div>");
+
+    L.marker(berlinRenau).addTo(map)
+        .bindPopup("<div class='info-box'><h3>Berlín (RDA)</h3><p>El retorno a Europa. Fotomontajes políticos y la persistencia de la ideología en la imagen.</p></div>");
+    
+    L.polyline([valenciaRenau, mexicoRenau], {color: '#3498db', weight: 2, dashArray: '10, 10'}).addTo(map);
+    L.polyline([mexicoRenau, berlinRenau], {color: '#3498db', weight: 2, dashArray: '10, 10'}).addTo(map);
+
+</script>
+
+</body>
+</html>
